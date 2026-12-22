@@ -59,3 +59,19 @@ files as they are.
 
 Real content, deployment URLs and IDs belong in the deployment, not here. `.gitignore` blocks the usual content
 folders; check `git diff --cached` before every commit.
+
+## Editing content in the page (data store)
+
+`lib/datastore.js` turns the site's data store (Jiffy `jiffyData`, or `localStorage` on localhost) into virtual URLs:
+any same-origin request to `/db/<path>` is answered with the stored file for `<path>`. Point a tree entry in the
+static root `index.json` at `/db/...` and that whole section is served from the data store; `hub.js` is unchanged.
+
+`lib/editor.js` adds a small **edit** toggle at the top right, visible to the site's owners and editors. When on, the
+content area shows the raw files of the selected folder (`index.json` first, then its files) in a text editor:
+save, revert, add a file or sub-folder, delete. Files outside `/db/` are read-only. Every save keeps the previous
+version in the `hub-history` collection. **Import** copies the static sections into the data store and shows the
+root `index.json` to deploy so the tree points at `/db/`. **Download all** saves a JSON backup of every file.
+
+Lock the collections to owners and editors before the first write:
+`jiffy db policy set hub-content owner-write <site>` and `jiffy db policy set hub-history owner-write <site>`.
+Set `window.HUB_EDITOR = false` in the page to leave the editor out.
