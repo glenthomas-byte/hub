@@ -9,3 +9,7 @@ HANDOVER*.md
 .env*
 .DS_Store
 __pycache__/
+
+# Local deploy bundles (real content) and the Python environment
+/deploy/
+.venv/
