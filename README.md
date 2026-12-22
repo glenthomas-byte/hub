@@ -66,7 +66,7 @@ folders; check `git diff --cached` before every commit.
 any same-origin request to `/db/<path>` is answered with the stored file for `<path>`. Point a tree entry in the
 static root `index.json` at `/db/...` and that whole section is served from the data store; `hub.js` is unchanged.
 
-`lib/editor.js` adds two small dots at the top right (green = off, red = on, one at a time), visible to the site's owners and editors: the first edits the JSON files, the second the markdown files. When one is on, the
+`lib/editor.js` adds two small dots at the top right (green = off, red = on, one at a time), visible to the site's owners and editors: the first edits the folder's index.json, the second its content files (.md, notes, tables). When one is on, the
 content area shows the raw files of the selected folder (`index.json` first, then its files) in a text editor:
 save, revert, add a file or sub-folder, delete. Files outside `/db/` are read-only. Every save keeps the previous
 version in the `hub-history` collection. **Import** copies the static sections into the data store and shows the
