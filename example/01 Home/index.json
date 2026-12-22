@@ -1,0 +1,16 @@
+{
+  "title": "Home",
+  "icon": "LayoutPanelLeft",
+  "type": "dashboard",
+  "blocks": [
+    { "type": "text", "value": ["Example dashboard.", { "badge": "Green", "tone": "green" }, "on track ·", { "badge": "Amber", "tone": "amber" }, "attention"] },
+    { "type": "stats", "items": [
+      { "value": "3", "label": "active projects", "tone": "green" },
+      { "count": { "src": "notes" }, "label": "notes published", "tone": "gold" }
+    ] },
+    { "type": "cards", "items": [
+      { "title": "Active", "icon": "CircleDot", "items": ["Project A", "Project B"] },
+      { "title": "Decided", "icon": "Scale", "goto": "Decisions", "gotoLabel": "Open log", "items": ["Example decision"] }
+    ] }
+  ]
+}

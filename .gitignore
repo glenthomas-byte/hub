@@ -1,0 +1,11 @@
+# Content and deployment-specific files never go in this repo
+/site/
+/content/
+/CDMhub/
+HANDOVER*.md
+*.note.json
+!example/**/*.note.json
+*.week.json
+.env*
+.DS_Store
+__pycache__/

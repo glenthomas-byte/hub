@@ -1,0 +1,1 @@
+[{ "id": "example-1", "date": "2026-01-05", "title": "Example meeting", "kind": "Sync", "initiative": "Project A", "people": "Alex Example", "summary": "One-line summary shown in the list", "decisions": "Decisions shown when the row is expanded." }]

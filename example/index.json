@@ -1,0 +1,22 @@
+{
+  "brand": "ACME",
+  "title": "Team Hub",
+  "tagline": "example content · replace with your own",
+  "icon": "Activity",
+  "badge": { "text": "EXAMPLE", "tone": "amber" },
+  "nav": [{ "label": "Docs", "href": "https://example.com", "icon": "FolderOpen" }],
+  "links": [{ "label": "example.com", "href": "https://example.com", "icon": "FolderOpen" }],
+  "treeLabel": "example",
+  "tabs": [
+    { "name": "Home", "url": "01 Home/index.json" },
+    { "name": "Notes", "url": "02 Notes/index.json" },
+    { "name": "Decisions", "url": "03 Decisions/index.json" },
+    { "name": "Docs", "url": "04 Docs/index.json" }
+  ],
+  "tree": [
+    { "name": "Home", "url": "01 Home/index.json" },
+    { "name": "Notes", "url": "02 Notes/index.json" },
+    { "name": "Decisions", "url": "03 Decisions/index.json" },
+    { "name": "Docs", "url": "04 Docs/index.json" }
+  ]
+}

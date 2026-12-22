@@ -1,0 +1,1 @@
+{ "title": "Decision Log", "icon": "Scale", "type": "table", "files": [{ "name": "decisions.json", "kind": "table" }], "head": ["Date", "Decision", "Owner", "Status"] }

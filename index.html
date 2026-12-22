@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub</title>
+<!-- ============================================================
+     Page settings. This page is generic: the deployment's own copy sets these three values
+     (or pass ?content=<url> to point it at any root index.json).
+     CONTENT: URL of the root index.json (absolute, or relative to this page).
+     LIB:     the hub library (a versioned path in production).
+     GOOGLE:  optional OAuth client ID, only for Drive-sourced nodes.
+     ============================================================ -->
+<script>
+  window.HUB_CONTENT = new URLSearchParams(location.search).get("content") || "example/index.json";
+  window.HUB_LIB     = "lib/hub.js";
+  window.HUB_GOOGLE_CLIENT_ID = "";
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={darkMode:"class",theme:{extend:{fontFamily:{sans:["Lato","Helvetica Neue","Arial","sans-serif"],mono:["JetBrains Mono","SF Mono","Menlo","monospace"]},colors:{background:"#0B0E11",card:"#161B22","card-2":"#1C232C",border:"#262D36","border-2":"#333B46",foreground:"#E6EDF3",muted:"#8B949E",dim:"#5C6673",gold:"#E3B341",green:"#00E676",amber:"#FF9100",red:"#FF5252",purple:"#B388FF"},borderRadius:{lg:"10px",md:"8px",sm:"6px"}}}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/htm/3.1.1/htm.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/zustand@4.5.5/umd/index.production.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.383.0/dist/umd/lucide-react.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<style>html,body,#root{height:100%}body{margin:0;background:#0B0E11;color:#E6EDF3;font-family:Lato,"Helvetica Neue",Arial,sans-serif}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#333B46;border-radius:8px}.hub-splitter{cursor:col-resize;user-select:none}.hub-splitter:hover,.hub-splitter.active{background:#E3B341}.prose-hub h1,.prose-hub h2,.prose-hub h3{font-weight:700;margin:1em 0 .4em;color:#E6EDF3}.prose-hub h2{font-size:15px}.prose-hub h3{font-size:14px}.prose-hub p,.prose-hub li{color:#8B949E;font-size:13px;line-height:1.5}.prose-hub p strong{color:#E6EDF3}.prose-hub ul{padding-left:1.2em;list-style:disc}.prose-hub ol{padding-left:1.4em;list-style:decimal}.prose-hub a{color:#E3B341}.prose-hub hr{border:0;border-top:1px solid #262D36;margin:18px 0}.prose-hub em{color:#5C6673}.prose-hub table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 14px;border:1px solid #262D36;border-radius:10px;overflow:hidden}.prose-hub thead th{background:#1C232C;color:#8B949E;text-align:left;font-weight:600;padding:8px 12px}.prose-hub tbody td{padding:8px 12px;border-top:1px solid #262D36;vertical-align:top;color:#c9d1d9}.prose-hub tbody tr:hover{background:rgba(28,35,44,.6)}.prose-hub tbody td:first-child{color:#E6EDF3}.prose-hub tbody td:nth-child(3),.prose-hub tbody td:nth-child(4){white-space:nowrap;color:#8B949E}.prose-hub table th:empty{display:none}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  (function(){ var s=document.createElement("script"); s.src=window.HUB_LIB; s.onload=function(){ CDMHub.mount("#root", window.HUB_CONTENT); };
+    s.onerror=function(){ document.getElementById("root").innerHTML='<pre style="color:#FF5252;padding:20px;font-family:monospace">Could not load the hub library from '+window.HUB_LIB+'</pre>'; };
+    document.head.appendChild(s); })();
+</script>
+</body>
+</html>

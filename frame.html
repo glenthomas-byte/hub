@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hub</title>
+<!-- Optional: frames a hub hosted on another site. Set HUB_SITE (or pass ?site=<url>).
+     Deep links are forwarded: /#/<path> here opens the same path inside the frame, and the frame's path is mirrored back. -->
+<script>window.HUB_SITE = new URLSearchParams(location.search).get("site") || "https://hub.example.com/";</script>
+<style>html,body{height:100%;margin:0;background:#0B0E11}iframe{display:block;width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<iframe id="hub" title="Hub" allow="clipboard-write"></iframe>
+<script>
+  var f = document.getElementById("hub");
+  function target(){ return window.HUB_SITE + (location.hash && location.hash.length > 1 ? location.hash : ""); }
+  f.src = target();
+  window.addEventListener("hashchange", function(){ try { f.contentWindow.location.replace(target()); } catch(e) { f.src = target(); } });
+  window.addEventListener("message", function(e){ if (new URL(window.HUB_SITE).origin === e.origin && e.data && typeof e.data.hubHash === "string" && location.hash !== e.data.hubHash) history.replaceState(null, "", e.data.hubHash); });
+</script>
+</body>
+</html>
