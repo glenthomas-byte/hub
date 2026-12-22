@@ -51,5 +51,14 @@ def frame():
     return FileResponse(ROOT / "frame.html")
 
 
+async def _serve(port):
+    # Listen on both loopback addresses (and nothing else), so "localhost" works whichever one the browser resolves,
+    # and the server is never reachable from other machines.
+    import asyncio
+    servers = [uvicorn.Server(uvicorn.Config(app, host=h, port=port)) for h in ("127.0.0.1", "::1")]
+    await asyncio.gather(*(s.serve() for s in servers))
+
+
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("HUB_PORT", "8000")))
+    import asyncio
+    asyncio.run(_serve(int(os.environ.get("HUB_PORT", "8000"))))
