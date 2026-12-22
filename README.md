@@ -41,6 +41,20 @@ The content must be on the same site as the page (or on a host that sends `Acces
 browser reads it with `fetch`. The code can be anywhere, since script and style tags load across sites.
 A `localhost` code server works only in the browser of the machine running it.
 
+## Serve from GitHub Pages (any repo)
+
+Nothing in this repo names its owner, repo or root path: the loader fetches the theme, library and views from
+wherever it was itself loaded. So any copy, fork or new repo works the same way:
+
+1. Make the repo public (Pages on a free plan).
+2. Create a `release` branch and push it: `git push origin main:release`
+3. Turn on Pages from that branch: `gh api -X POST repos/<owner>/<repo>/pages -f "source[branch]=release" -f "source[path]=/"`
+4. Point each site's page at `https://<owner>.github.io/<repo>/lib/loader.js`.
+
+Ship a change by updating `release` (`git push origin main:release`). Pages caches for 10 minutes; deleting the repo,
+making it private or turning Pages off takes the code offline within that time. `.nojekyll` makes Pages serve the
+files as they are.
+
 ## Keep content out of this repo
 
 Real content, deployment URLs and IDs belong in the deployment, not here. `.gitignore` blocks the usual content
