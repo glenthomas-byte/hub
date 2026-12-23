@@ -69,9 +69,11 @@ static root `index.json` at `/db/...` and that whole section is served from the 
 `lib/editor.js` adds a pencil at the top right of the content area (owners and editors only): it edits the page's
 `index.json` and any page or table file it shows. On group pages each item gets a faint pencil that edits just that
 item (one note or week entry inside its file, a sub-folder's index, or a listed file). In the editor you can
-save, revert, add a file or sub-folder, delete. Files outside `/db/` are read-only. Every save keeps the previous
-version in the `hub-history` collection. **Import** copies the static sections into the data store and shows the
-root `index.json` to deploy so the tree points at `/db/`. **Download all** saves a JSON backup of every file.
+save, revert, add a file or sub-folder, delete. Files outside the content folder and `/db/` are read-only. Every save keeps the previous
+version in the `hub-history` collection. **Download all** saves a JSON backup of every edited file.
+
+Files under the content folder (the folder of `HUB_CONTENT`) are editable in place: a saved edit is stored under the
+file's own path and served instead of the site file; files never edited are served as they are.
 
 Lock the collections to owners and editors before the first write:
 `jiffy db policy set hub-content owner-write <site>` and `jiffy db policy set hub-history owner-write <site>`.
